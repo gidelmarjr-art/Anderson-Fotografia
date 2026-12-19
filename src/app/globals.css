@@ -1,10 +1,18 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "./hero.css";
-@import "./leque.css";
-@import "./secoes.css";
-@import "./moldura.css";
+@import "../styles/titulo.css";
+@import "../styles/isometrico.css";
+@import "../styles/cabecalho.css";
+@import "../styles/hero.css";
+@import "../styles/contato.css";
+@import "../styles/acesse-sua-foto.css";
+@import "../styles/trabalhos.css";
+@import "../styles/como-chega.css";
+@import "../styles/avaliacoes.css";
+@import "../styles/perguntas.css";
+@import "../styles/banner-final.css";
+@import "../styles/rodape.css";
 
 @custom-variant dark (&:is(.dark *));
 

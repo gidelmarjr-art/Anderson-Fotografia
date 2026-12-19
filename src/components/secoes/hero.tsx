@@ -2,11 +2,11 @@ import { HeroGaleria, type FotoDaHero } from "@/components/ui/hero-galeria";
 import { linkOrcamento } from "@/lib/site";
 
 /*
- * Fotos PROVISÓRIAS, do Unsplash. Para trocar, substitua em public/hero:
+ * Fotos PROVISÓRIAS, do Unsplash. Para trocar, substitua em public/imagens/hero:
  * nome.webp (1920x1200, vai ao centro) e nome-p.webp (pequena, até 760px de largura).
  */
 const foto = (nome: string, dados: Omit<FotoDaHero, "id" | "grande" | "pequena">): FotoDaHero => ({
-  id: nome, grande: `/hero/${nome}.webp`, pequena: `/hero/${nome}-p.webp`, ...dados,
+  id: nome, grande: `/imagens/hero/${nome}.webp`, pequena: `/imagens/hero/${nome}-p.webp`, ...dados,
 });
 
 const fotos: FotoDaHero[] = [

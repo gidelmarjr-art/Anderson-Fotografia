@@ -14,7 +14,7 @@ const reais: Avaliacao[] = [
 ];
 
 /* ESPAÇOS RESERVADOS: trocar nome e texto por depoimentos de clientes de verdade antes de publicar. */
-const espaco = (trabalho: string, foto: string, texto: string): Avaliacao => ({ nome: "Nome do cliente", trabalho, foto: `/galeria/${foto}.webp`, texto });
+const espaco = (trabalho: string, foto: string, texto: string): Avaliacao => ({ nome: "Nome do cliente", trabalho, foto: `/imagens/trabalhos/${foto}.webp`, texto });
 const reservados: Avaliacao[] = [
   espaco("Casamento", "casamento", "Aqui entra a palavra de um casal: como foi o dia e o que sentiram ao ver as fotos pela primeira vez."),
   espaco("Ensaio", "ensaio", "Aqui entra quem tinha vergonha da câmera e conta como foi se soltar durante o ensaio."),

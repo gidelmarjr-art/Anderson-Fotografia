@@ -1,5 +1,5 @@
 import { Plus } from "lucide-react";
-import { CameraAbre } from "@/components/camera-abre";
+import { CameraAbre } from "@/components/secoes/camera-abre";
 import { linkOrcamento, site } from "@/lib/site";
 
 const perguntas = [

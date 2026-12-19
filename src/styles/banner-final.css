@@ -1,0 +1,8 @@
+/* banner final */
+.bf{position:relative;height:100svh;min-height:600px;max-height:1200px;overflow:hidden;background:linear-gradient(#1658a7,#75b8eb 78%,#4d8a26 78%)}
+.bf-campo{position:absolute;inset:0;width:100%;height:100%}
+.bf-frase{position:absolute;left:max(24px,7.2vw);top:19svh;color:#fff;font-size:min(6.1vw,12.5svh,112px)}
+.bf-frase span{display:block;white-space:nowrap}
+@media (max-aspect-ratio:21/20){
+  .bf-frase{left:0;right:0;top:max(96px,14svh);text-align:center;font-size:min(8.8vw,78px);line-height:1}
+}

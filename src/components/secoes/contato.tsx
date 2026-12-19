@@ -6,8 +6,8 @@ import { EdgeBlurMarquee } from "@/components/ui/edge-blur-marquee";
 import { sobe } from "@/components/ui/editorial-collage";
 import { linkOrcamento, site } from "@/lib/site";
 
-/* Fotos PROVISÓRIAS, do Unsplash (640x480). Trocar os arquivos em public/contato. */
-const fotos = Array.from({ length: 12 }, (_, i) => `/contato/${String(i + 1).padStart(2, "0")}.webp`);
+/* Fotos PROVISÓRIAS, do Unsplash (640x480). Trocar os arquivos em public/imagens/contato. */
+const fotos = Array.from({ length: 12 }, (_, i) => `/imagens/contato/${String(i + 1).padStart(2, "0")}.webp`);
 
 const WhatsApp = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden>

@@ -17,10 +17,10 @@ export function QuemSouEu() {
       id="sobre"
       chamada="Quem sou eu"
       titulo={["Me chamo", "Anderson Luciano."]}
-      fotoPrincipal={{ src: "/sobre/retrato.webp", alt: "Anderson de terno, à noite, com as luzes da cidade ao fundo", largura: 920, altura: 1150 }}
-      fotoExtra={{ src: "/sobre/sorrindo.webp", alt: "Anderson sorrindo, com uma câmera desenhada no rosto", largura: 544, altura: 680 }}
-      fotoMenor={{ src: "/sobre/camera.webp", alt: "Anderson fotografando com a câmera e o flash diante do rosto", largura: 724, altura: 672 }}
-      fundo="/sobre/fundo.webp"
+      fotoPrincipal={{ src: "/imagens/sobre/retrato.webp", alt: "Anderson de terno, à noite, com as luzes da cidade ao fundo", largura: 920, altura: 1150 }}
+      fotoExtra={{ src: "/imagens/sobre/sorrindo.webp", alt: "Anderson sorrindo, com uma câmera desenhada no rosto", largura: 544, altura: 680 }}
+      fotoMenor={{ src: "/imagens/sobre/camera.webp", alt: "Anderson fotografando com a câmera e o flash diante do rosto", largura: 724, altura: 672 }}
+      fundo="/imagens/sobre/fundo.webp"
     >
       <motion.p variants={sobe} className="mt-7 text-balance text-[21px] leading-[1.4] tracking-[-0.01em] lg:text-[23px]">
         Fotógrafo profissional há mais de 8&nbsp;anos, em Brasília e região.

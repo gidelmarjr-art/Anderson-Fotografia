@@ -1,14 +1,14 @@
-import { AcesseSuaFoto } from "@/components/acesse-sua-foto";
-import { Avaliacoes } from "@/components/avaliacoes";
-import { BannerFinal } from "@/components/banner-final";
-import { Cabecalho } from "@/components/cabecalho";
-import { ComoChega } from "@/components/como-chega";
-import { Contato } from "@/components/contato";
-import { Hero } from "@/components/hero";
-import { Perguntas } from "@/components/perguntas";
-import { QuemSouEu } from "@/components/quem-sou-eu";
-import { Rodape } from "@/components/rodape";
-import { Trabalhos } from "@/components/trabalhos";
+import { AcesseSuaFoto } from "@/components/secoes/acesse-sua-foto";
+import { Avaliacoes } from "@/components/secoes/avaliacoes";
+import { BannerFinal } from "@/components/secoes/banner-final";
+import { Cabecalho } from "@/components/layout/cabecalho";
+import { ComoChega } from "@/components/secoes/como-chega";
+import { Contato } from "@/components/secoes/contato";
+import { Hero } from "@/components/secoes/hero";
+import { Perguntas } from "@/components/secoes/perguntas";
+import { QuemSouEu } from "@/components/secoes/quem-sou-eu";
+import { Rodape } from "@/components/layout/rodape";
+import { Trabalhos } from "@/components/secoes/trabalhos";
 
 export default function Home() {
   return (

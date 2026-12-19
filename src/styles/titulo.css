@@ -1,0 +1,3 @@
+/* Títulos das seções */
+.titulo{font-family:var(--fonte-titulo),serif;font-variation-settings:"opsz" 72;font-weight:500;font-size:clamp(2.75rem,6vw,5.6rem);line-height:.94;letter-spacing:-.06em}
+.titulo em{display:block;font-weight:400;letter-spacing:-.055em;white-space:nowrap}
