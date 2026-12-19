@@ -51,7 +51,7 @@ export function Cabecalho() {
   return (
     <header ref={raiz} className="cb" data-rolou={rolou || undefined} data-aberto={aberto || undefined}>
       <div className="cb-barra">
-        <a href="#" className="cb-logo" aria-label="Anderson, voltar ao início">{site.marca}<sup aria-hidden>°</sup></a>
+        <a href="#" className="cb-logo" aria-label={`${site.marca}, ${site.profissao}: voltar ao início`}>{site.marca}<small>{site.profissao}</small></a>
         <nav id="menu" aria-label="Principal" className="cb-menu">
           {menu.map((m) => (
             <a key={m.href} href={m.href} aria-current={ativo === m.href ? "location" : undefined} onClick={() => setAberto(false)}>{m.texto}</a>

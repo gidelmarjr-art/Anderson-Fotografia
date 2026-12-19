@@ -33,16 +33,23 @@
 
 /* foto central */
 .hv-centro{position:absolute;z-index:3;inset:0;pointer-events:none;animation:hv-clique .22s ease-out .8s backwards,hv-abre 1.35s cubic-bezier(.7,0,.12,1) 1.26s backwards}
-.hv-quadro{--w:calc(600 * var(--u));--h:calc(386 * var(--u));--t:calc(452 * var(--u));position:absolute;left:50%;translate:-50% 0;top:var(--t);width:var(--w);height:var(--h);border-radius:calc(22 * var(--u));overflow:hidden;background:#e6e6e3;box-shadow:0 40px 70px -44px rgba(40,35,25,.6)}
+.hv-quadro{--w:calc(600 * var(--u));--h:calc(344 * var(--u));--t:calc(452 * var(--u));position:absolute;left:50%;translate:-50% 0;top:var(--t);width:var(--w);height:var(--h);border-radius:calc(22 * var(--u));overflow:hidden;background:#e6e6e3;box-shadow:0 40px 70px -44px rgba(40,35,25,.6)}
 .hv-quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hv-revela{animation:hv-revela .8s cubic-bezier(.2,.8,.2,1) backwards}
 .hv-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:hv-flash .55s ease-out}
 
+/* convite para descer: um mouse com a rodinha girando */
+.hv-desce{position:absolute;z-index:4;left:50%;translate:-50% 0;bottom:max(12px,calc(26 * var(--u)));display:flex;align-items:center;gap:12px;padding:4px 10px;font-size:15px;font-weight:500;letter-spacing:-.012em;white-space:nowrap;animation:hv-aparece .9s ease 2.3s backwards}
+.hv-desce i{position:relative;width:25px;height:40px;border:2px solid #121212;border-radius:13px}
+.hv-desce i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:#121212;animation:hv-roda 1.9s cubic-bezier(.5,0,.2,1) 2.6s infinite}
+
 /* movimento */
+@keyframes hv-aparece{from{opacity:0}}
+@keyframes hv-roda{0%{transform:none;opacity:1}55%{transform:translateY(13px);opacity:0}56%{transform:translateY(-3px);opacity:0}100%{transform:none;opacity:1}}
 @keyframes hv-sobe{from{opacity:0;translate:0 22px;filter:blur(10px)}}
 @keyframes hv-clique{from{opacity:0;scale:1.12}}
 @keyframes hv-espalha{from{transform:translate(calc((50 - var(--x)) * 1vw),calc(50svh - var(--y) * var(--u))) rotate(var(--giro)) scale(calc(390 / var(--h)))}}
-@keyframes hv-abre{from{transform:translateY(calc(50svh - 645 * var(--u))) rotate(-3deg)}}
+@keyframes hv-abre{from{transform:translateY(calc(50svh - 624 * var(--u))) rotate(-3deg)}}
 @keyframes hv-revela{from{opacity:0;scale:1.08}}
 @keyframes hv-flash{0%{opacity:.95}100%{opacity:0}}
 
@@ -54,12 +61,15 @@
   .hv-texto p{max-width:20em;margin:calc(14 * var(--u)) auto 0;font-size:max(14.5px,calc(15.5 * var(--u)))}
   .hv-botoes{margin-top:calc(16 * var(--u));gap:8px}
   .hv-btn{height:max(44px,calc(44 * var(--u)));padding:0 18px}
-  .hv-quadro{--w:calc(342 * var(--u));--t:calc(54px + 300 * var(--u));--h:calc(100svh - var(--t) - 128 * var(--u));border-radius:calc(18 * var(--u))}
-  .hv-foto{--w:62;--h:78;top:auto;bottom:calc(22 * var(--u));margin-top:0}
+  .hv-quadro{--w:calc(342 * var(--u));--t:calc(54px + 300 * var(--u));--h:calc(100svh - var(--t) - 172 * var(--u));border-radius:calc(18 * var(--u))}
+  .hv-foto{--w:62;--h:78;top:auto;bottom:calc(66 * var(--u));margin-top:0}
+  .hv-desce{bottom:calc(11 * var(--u));gap:10px;font-size:14.5px}
+  .hv-desce i{width:22px;height:34px}
+  .hv-desce i::after{top:5px;height:8px}
   .hv-foto button{border-radius:calc(12 * var(--u))}
   .hv-foto{left:calc(50vw + (var(--x) - 50) * 3.9 * var(--u))}
   .hv-f1{--x:14}.hv-f2{--x:32}.hv-f3{--x:50}.hv-f4{--x:68}.hv-f5{--x:86}
-  @keyframes hv-espalha{from{transform:translate(calc((50 - var(--x)) * 3.9 * var(--u)),calc(-50svh + 61 * var(--u))) rotate(var(--giro)) scale(4.2)}}
+  @keyframes hv-espalha{from{transform:translate(calc((50 - var(--x)) * 3.9 * var(--u)),calc(-50svh + 105 * var(--u))) rotate(var(--giro)) scale(4.2)}}
   @keyframes hv-abre{from{transform:rotate(-3deg) scale(.8)}}
 }
 

@@ -1,4 +1,5 @@
 import { Plus } from "lucide-react";
+import { CameraAbre } from "@/components/camera-abre";
 import { linkOrcamento, site } from "@/lib/site";
 
 const perguntas = [
@@ -18,6 +19,7 @@ export function Perguntas() {
       <div className="pf-lado">
         <h2 className="titulo">Antes de você <em>perguntar.</em></h2>
         <p>Ficou alguma dúvida? <a href={linkOrcamento} target="_blank" rel="noopener noreferrer">Fale comigo no WhatsApp</a>.</p>
+        <CameraAbre />
       </div>
       <div className="pf-lista">
         {perguntas.map(({ p, r, link }, i) => (

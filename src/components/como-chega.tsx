@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
+import { ObjetoDaEtapa } from "@/components/ui/isometrico";
 import { site } from "@/lib/site";
 
 const etapas = [
@@ -79,6 +80,7 @@ export function ComoChega() {
         <nav aria-label="Etapas" className="cc-passos">
           {etapas.map((e, i) => (
             <button key={e.titulo} type="button" aria-current={i === etapa ? "step" : undefined} data-feita={i <= etapa || undefined} onClick={() => ir(i)}>
+              <ObjetoDaEtapa etapa={i} />
               <span>{e.titulo}</span>
             </button>
           ))}

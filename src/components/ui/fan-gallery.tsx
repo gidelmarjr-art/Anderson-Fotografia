@@ -21,6 +21,8 @@ const VOLTAS = 1.6; // voltas que cada foto dá na descida
 const ATRASO = 0.08; // distância entre uma foto e a próxima na espiral
 const RAD = Math.PI / 180;
 
+const LAMINAS = 9; // lâminas do diafragma ao fundo
+
 const limitar = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const misturar = (a: number, b: number, t: number) => a + (b - a) * t;
 const suavizar = (a: number, b: number, v: number) => {
@@ -37,6 +39,8 @@ export function FanGallery({ id, titulo, fotos }: FanGalleryProps) {
   const n = fotos.length;
   const trilho = useRef<HTMLElement>(null);
   const palco = useRef<HTMLDivElement>(null);
+  const diafragma = useRef<SVGSVGElement>(null);
+  const laminas = useRef<SVGPathElement>(null);
   const nome = useRef<HTMLHeadingElement>(null);
   const cartoes = useRef<(HTMLDivElement | null)[]>([]);
   const painel = useRef<HTMLDivElement>(null);
@@ -90,6 +94,27 @@ export function FanGallery({ id, titulo, fotos }: FanGalleryProps) {
       const topoLeque = Math.max(H * 0.29, emPe ? H * 0.51 - ch * 0.62 : 0);
       const centroY = topoLeque + ch / 2 - H / 2;
       const raio = Math.min(W * 0.36, H * 0.5);
+
+      // Ao fundo, o diafragma de uma lente abre enquanto as fotos descem.
+      const visivel = 1 - suavizar(0.66, 0.84, q);
+      diafragma.current!.style.opacity = visivel.toFixed(3);
+      if (visivel > 0) {
+        const furo = misturar(46, 330, suavizar(0, 0.8, q));
+        const giro = q * 1.5;
+        let d = "";
+        for (let i = 0; i < LAMINAS; i++) {
+          const a = giro + (i / LAMINAS) * 2 * Math.PI;
+          const b = a + (2 * Math.PI) / LAMINAS;
+          const [x, y] = [Math.cos(a) * furo, Math.sin(a) * furo];
+          const [dx, dy] = [Math.cos(b) * furo - x, Math.sin(b) * furo - y];
+          // Do vértice do furo, passando pelo vizinho, até a borda da lente.
+          const c = dx * dx + dy * dy;
+          const meio = x * dx + y * dy;
+          const k = (-meio + Math.sqrt(meio * meio - c * (furo * furo - 400 * 400))) / c;
+          d += `M${x.toFixed(1)} ${y.toFixed(1)}L${(x + dx * k).toFixed(1)} ${(y + dy * k).toFixed(1)}`;
+        }
+        laminas.current!.setAttribute("d", d);
+      }
 
       // O título surge junto com o leque, sem disputar com a espiral.
       const t = suavizar(0.74, 0.96, q);
@@ -194,6 +219,16 @@ export function FanGallery({ id, titulo, fotos }: FanGalleryProps) {
         onPointerEnter={(e) => { if (e.pointerType === "mouse") m.current.sobre = true; }}
         onPointerLeave={() => { m.current.sobre = false; }}
       >
+        <svg ref={diafragma} viewBox="-500 -500 1000 1000" className="lq-diafragma" aria-hidden>
+          <circle r="400" />
+          <circle r="412" />
+          <circle r="490" />
+          <circle r="446" className="lq-escala" pathLength={360} />
+          <path ref={laminas} />
+          <path id="lq-volta" d="M0 -462A462 462 0 1 1 -.1 -462" stroke="none" />
+          <text><textPath href="#lq-volta" startOffset="3%">Anderson Luciano Fotografia</textPath></text>
+          <text><textPath href="#lq-volta" startOffset="53%">Anderson Luciano Fotografia</textPath></text>
+        </svg>
         <div className="lq-cena">
           <h2 ref={nome} className="lq-titulo">{titulo[0]} <em>{titulo[1]}</em></h2>
           {fotos.map((f, i) => (

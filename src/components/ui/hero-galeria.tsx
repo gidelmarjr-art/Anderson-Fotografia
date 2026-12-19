@@ -135,6 +135,8 @@ export function HeroGaleria({
             {estado.tiro > 0 && <span key={estado.tiro} aria-hidden className="hv-flash" />}
           </div>
         </div>
+
+        <a href="#sobre" className="hv-desce"><i aria-hidden />Role para descer</a>
       </div>
     </section>
   );
