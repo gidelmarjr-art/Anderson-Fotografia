@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Images } from "lucide-react";
+import { Simbolo } from "@/components/ui/logo";
 import { linkOrcamento, menu, site } from "@/lib/site";
 
 /** Menu fixo: no topo ocupa a largura toda; ao rolar, vira uma barra compacta que acompanha a página. */
@@ -51,7 +52,7 @@ export function Cabecalho() {
   return (
     <header ref={raiz} className="cb" data-rolou={rolou || undefined} data-aberto={aberto || undefined}>
       <div className="cb-barra">
-        <a href="#" className="cb-logo" aria-label={`${site.marca}, ${site.profissao}: voltar ao início`}>{site.marca}<small>{site.profissao}</small></a>
+        <a href="#" className="cb-logo" aria-label={`${site.marca}, ${site.profissao}: voltar ao início`}><Simbolo /><span>{site.marca} <small><i>- </i>{site.profissao}</small></span></a>
         <nav id="menu" aria-label="Principal" className="cb-menu">
           {menu.map((m) => (
             <a key={m.href} href={m.href} aria-current={ativo === m.href ? "location" : undefined} onClick={() => setAberto(false)}>{m.texto}</a>

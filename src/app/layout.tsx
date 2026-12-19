@@ -12,8 +12,8 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Anderson Fotografia",
-  description: "Retratos, casamentos e festas fotografados por Anderson.",
+  title: "Anderson Luciano - Fotógrafo de casamentos, ensaios e eventos",
+  description: "Retratos, casamentos e festas fotografados por Anderson Luciano.",
 };
 
 export const viewport: Viewport = { themeColor: "#fbfaf7" };
