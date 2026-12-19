@@ -1,0 +1,189 @@
+/* ---------- Hero ---------- */
+.hero {
+  --margem: clamp(1rem, 2.2vw, 2rem);
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Largura do retrato; o anel inteiro é medido a partir dela. */
+  --retrato: min(84vw, 122svh);
+  /* O rosto entra no vão entre "Olha" e "pra cá." */
+  --eixo: 44%;
+  --raio: calc(var(--retrato) * 0.55);
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.hero-topo {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem var(--margem);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+.hero-marca { white-space: nowrap; font-weight: 700; letter-spacing: -0.015em; }
+.hero-topo a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-menu { display: flex; gap: clamp(1.25rem, 2.5vw, 2.25rem); }
+.hero-menu a { text-underline-offset: 0.3em; text-decoration: underline 2px transparent; transition: text-decoration-color 200ms ease; }
+
+.hero-titulo {
+  position: relative;
+  margin: 0 var(--margem);
+  font-size: min(17.8vw, 36svh);
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  display: flex;
+  justify-content: space-between;
+}
+.hero-titulo > span { display: block; overflow: hidden; padding: 0.06em 0.05em 0.14em 0; margin: -0.06em -0.05em -0.14em -0.03em; }
+.hero-titulo > span > span { display: block; animation: subir 900ms var(--saida) both; }
+.hero-titulo > span:nth-child(2) > span { animation-delay: 110ms; }
+
+.hero-texto {
+  position: relative;
+  z-index: 3;
+  width: max(min(25rem, 31vw), 20.5rem);
+  margin: clamp(0.75rem, 2.4svh, 1.75rem) var(--margem) 0 auto;
+  animation: surgir 800ms var(--saida) 380ms both;
+}
+.hero-texto p { font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.625rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.375rem; }
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.375rem;
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--saida);
+}
+.botao:active { transform: scale(0.96); }
+.botao-cheio { background: var(--foreground); color: #f6f3ee; }
+.botao-claro { background: #f6f3ee; color: var(--foreground); }
+.hero :is(a, button):focus-visible { outline: 3px solid var(--foreground); outline-offset: 3px; }
+
+.hero-cena { position: absolute; z-index: 2; inset: 0; }
+.hero-retrato {
+  position: absolute;
+  left: var(--eixo);
+  bottom: 0;
+  width: var(--retrato);
+  aspect-ratio: 3 / 2;
+  /* A lente fica em 46,9% da largura; o deslocamento a alinha ao eixo do anel. */
+  margin-left: calc(var(--retrato) * -0.469);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.hero-retrato img { width: 100%; height: 100%; max-width: none; user-select: none; animation: erguer 1100ms var(--saida) 120ms both; }
+.hero-lente {
+  position: absolute;
+  left: 46.9%;
+  top: 71.9%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translateZ(1px);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.hero-clarao {
+  position: absolute;
+  left: 46.9%;
+  top: 71.9%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  animation: clarao 900ms linear both;
+}
+
+/* ---------- Anel de fotos ---------- */
+.orbita {
+  perspective: calc(var(--retrato) * 2.4);
+  perspective-origin: var(--eixo) 60%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.orbita:active { cursor: grabbing; }
+.orbita-mundo, .orbita-eixo, .orbita-anel, .orbita-foto { transform-style: preserve-3d; }
+.orbita-mundo { position: absolute; inset: 0; }
+.orbita-eixo {
+  position: absolute;
+  left: var(--eixo);
+  bottom: calc(var(--retrato) * var(--altura-anel, 0.2));
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transform: rotateZ(7deg) rotateX(-19deg);
+  animation: abrir 1400ms var(--saida) 150ms both;
+}
+.orbita-anel, .orbita-foto { position: absolute; left: 0; top: 0; }
+.orbita-tira {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: calc(var(--largura) * 1.25);
+  background: #8d8d8d var(--foto) 0 0 / var(--largura) 100% no-repeat;
+  /* Preto e branco no giro, cor no disparo. */
+  background-blend-mode: luminosity;
+}
+[data-congelado] .orbita-tira { background-blend-mode: normal; }
+
+@keyframes subir { from { transform: translateY(105%); } }
+@keyframes surgir { from { opacity: 0; transform: translateY(24px); } }
+@keyframes erguer { from { opacity: 0; transform: translateY(9%); } }
+@keyframes abrir { from { transform: rotateZ(7deg) rotateX(-19deg) scale3d(0.45, 0.45, 0.45); } }
+@keyframes clarao {
+  0% { opacity: 1; transform: translate(-50%, -50%) translateZ(2px) scale(0.2); }
+  14% { opacity: 1; transform: translate(-50%, -50%) translateZ(2px) scale(9); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translateZ(2px) scale(9); }
+}
+
+@media (hover: hover) {
+  .hero-menu a:hover { text-decoration-color: currentColor; }
+  .botao-cheio:hover { background: #f6f3ee; color: var(--foreground); }
+  .botao-claro:hover { background: var(--foreground); color: #f6f3ee; }
+}
+
+/* Notebook baixo: o anel desce e o texto encosta na margem, para uma foto não passar atrás dos botões. */
+@media (min-aspect-ratio: 17/10) {
+  .hero { --altura-anel: 0.13; }
+  .hero-texto { width: 22.75rem; }
+}
+@media (max-width: 1199px) {
+  .botao { padding: 0 1.125rem; font-size: 1rem; }
+}
+@media (max-width: 479px) {
+  .hero-menu a[href="#sobre"] { display: none; }
+}
+
+/* Celular: título em duas linhas, texto logo abaixo, retrato sangrando dos lados. */
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .hero { --retrato: min(125vw, 64svh); --eixo: 50%; --raio: calc(var(--retrato) * 0.46); display: flex; flex-direction: column; }
+  .hero-titulo { display: block; font-size: min(37vw, 17svh); line-height: 0.8; margin-top: 0.06em; }
+  .hero-texto { position: relative; left: auto; bottom: auto; width: auto; margin: 1.25rem var(--margem) 0; }
+  .hero-texto p { max-width: 20rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero-clarao { animation: none !important; }
+  .hero-clarao { display: none; }
+}
+
+/* Tablet em pé: sobra altura, o título cresce. */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .hero-titulo { font-size: min(37vw, 21svh); }
+}

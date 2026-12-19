@@ -1,0 +1,66 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { PhotoOrbit } from "@/components/ui/photo-orbit";
+import { fotosDoAnel, linkOrcamento, site } from "@/lib/site";
+
+const TEMPO_CONGELADO = 2600;
+
+export function Hero() {
+  // Cada disparo ganha um número, para o clarão recomeçar mesmo em cliques seguidos.
+  const [disparo, setDisparo] = useState(0);
+  const [congelado, setCongelado] = useState(false);
+  const espera = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(espera.current), []);
+
+  const disparar = () => {
+    setDisparo((n) => n + 1);
+    setCongelado(true);
+    clearTimeout(espera.current);
+    espera.current = setTimeout(() => setCongelado(false), TEMPO_CONGELADO);
+  };
+
+  return (
+    <section className="hero">
+      <header className="hero-topo">
+        <a href="#" className="hero-marca">{site.nome}</a>
+        <nav aria-label="Principal" className="hero-menu">
+          <a href="#trabalhos">Trabalhos</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </header>
+
+      <h1 className="hero-titulo" aria-label="Olha pra cá.">
+        <span aria-hidden="true"><span>Olha</span></span>{" "}
+        <span aria-hidden="true"><span>pra cá.</span></span>
+      </h1>
+
+      <div className="hero-texto">
+        <p>Anderson fotografa gente: retratos, casamentos e festas.</p>
+        <div className="hero-acoes">
+          <a href={linkOrcamento} className="botao botao-cheio">Pedir orçamento</a>
+          <button type="button" onClick={disparar} className="botao botao-claro">Disparar o flash</button>
+        </div>
+      </div>
+
+      <PhotoOrbit fotos={fotosDoAnel} congelado={congelado} className="hero-cena">
+        <div className="hero-retrato">
+          <Image
+            src="/anderson-camera.webp"
+            alt="Anderson, de cabelo cacheado, apontando a câmera para você"
+            width={1500}
+            height={1000}
+            sizes="(max-width: 640px) 150vw, 66vw"
+            preload
+            draggable={false}
+          />
+          <button type="button" className="hero-lente" onClick={disparar} aria-label="Disparar a câmera" />
+          {disparo > 0 && <span key={disparo} className="hero-clarao" aria-hidden="true" />}
+        </div>
+      </PhotoOrbit>
+    </section>
+  );
+}

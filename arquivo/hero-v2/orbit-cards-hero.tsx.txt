@@ -1,0 +1,201 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Images } from "lucide-react";
+
+/** Um cartão do anel: ou uma foto, ou um serviço com ícone. */
+export type CartaoDoAnel =
+  | { tipo: "foto"; src: string; posicao?: string }
+  | { tipo: "servico"; titulo: string; texto: string; cor: string; icone: ReactNode };
+
+export interface OrbitHeroProps {
+  marca: string;
+  menu: { texto: string; href: string }[];
+  linkContato: string;
+  titulo: [string, string];
+  subtitulo: [string, string];
+  retrato: { src: string; alt: string };
+  /** Os 7 primeiros ficam na fileira de cima; o resto, na de baixo. */
+  anel: CartaoDoAnel[];
+  /** Segundos para o anel dar uma volta. */
+  segundosPorVolta?: number;
+  /** Camada por cima do palco (fotos flutuantes). */
+  children?: ReactNode;
+}
+
+const RAIO = 339;
+const NA_FILEIRA_DE_CIMA = 7;
+const RAD = Math.PI / 180;
+/** [arco em graus, desvio do ângulo, altura no anel, altura do cartão] */
+const CIMA = [
+  [31, 0, 0, 86], [27, 4, -8, 80], [31, -3, 4, 78], [27, 3, -4, 88], [31, -2, 4, 80], [27, 5, -8, 84], [29, 0, 2, 80],
+];
+const BAIXO = [
+  [26, 0, 90, 74], [31, 5, 94, 70], [26, -4, 88, 78], [31, 3, 94, 70], [26, -3, 88, 76], [28, 4, 92, 72],
+];
+
+function Conteudo({ cartao, w, h }: { cartao: CartaoDoAnel; w: number; h: number }) {
+  const tamanho = { width: `${w.toFixed(1)}px`, height: `${h}px` };
+  if (cartao.tipo === "foto") {
+    return (
+      <div
+        className="pn tile"
+        style={{ ...tamanho, backgroundImage: `url(${cartao.src})`, backgroundPosition: cartao.posicao ?? "50% 40%" }}
+      />
+    );
+  }
+  return (
+    <div className="pn glass" style={tamanho}>
+      <div className="ct">
+        <i style={{ background: cartao.cor }}>
+          {cartao.icone}
+        </i>
+        <b style={{ top: h / 2 - 20 }}>{cartao.titulo}</b>
+        <small style={{ top: h / 2 + 4 }}>{cartao.texto}</small>
+      </div>
+    </div>
+  );
+}
+
+/** Cada cartão é cortado em tiras verticais postas num cilindro: é isso que o deixa curvo. */
+function Painel({ cartao, angulo, medidas }: { cartao: CartaoDoAnel; angulo: number; medidas: number[] }) {
+  const [arco, , y, h] = medidas;
+  const n = Math.ceil(arco / 3.4);
+  const d = arco / n;
+  const w = RAIO * arco * RAD;
+  const fatia = w / n;
+  const corda = 2 * RAIO * Math.sin((d * RAD) / 2) + 1.2;
+  return (
+    <div className="pnl" data-angulo={angulo}>
+      {Array.from({ length: n }, (_, i) => (
+        <div
+          key={i}
+          className="st"
+          style={{
+            width: `${corda.toFixed(2)}px`,
+            height: `${h}px`,
+            left: `${(-corda / 2).toFixed(2)}px`,
+            top: `${y - h / 2}px`,
+            transform: `rotateY(${(angulo - arco / 2 + d * (i + 0.5)).toFixed(3)}deg) translateZ(${(RAIO * Math.cos((d * RAD) / 2)).toFixed(2)}px)`,
+          }}
+        >
+          <div className="fatia" style={{ left: `${(-(i * fatia) - (corda - fatia) / 2).toFixed(2)}px` }}>
+            <Conteudo cartao={cartao} w={w} h={h} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Adaptado de orbit-cards-hero, de floo.design (21st.dev).
+ * O desenho é um palco fixo (1440x981 no desktop, 390x800 no celular) escalado para a tela.
+ */
+export function OrbitHero({
+  marca, menu, linkContato, titulo, subtitulo, retrato, anel, segundosPorVolta = 46, children,
+}: OrbitHeroProps) {
+  const raiz = useRef<HTMLElement>(null);
+  const giro = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = raiz.current!;
+    const ajustar = () => {
+      const w = el.clientWidth;
+      const h = window.innerHeight;
+      const s = window.matchMedia("(min-width: 1024px)").matches
+        ? Math.min(w / 1440, Math.max(0.85, h / 981))
+        : Math.min(w / 390, Math.max(1, h / 800));
+      el.style.setProperty("--oh-s", s.toFixed(4));
+    };
+    ajustar();
+    const ro = new ResizeObserver(ajustar);
+    ro.observe(el);
+    window.addEventListener("resize", ajustar);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", ajustar);
+    };
+  }, []);
+
+  useEffect(() => {
+    const el = giro.current!;
+    const paineis = Array.from(el.querySelectorAll<HTMLElement>(".pnl"), (p) => ({ p, angulo: Number(p.dataset.angulo) }));
+    const posicionar = (a: number) => {
+      el.style.transform = `rotateY(${a.toFixed(2)}deg)`;
+      for (const { p, angulo } of paineis) p.classList.toggle("bk", Math.cos((angulo + a) * RAD) < 0.02);
+    };
+    posicionar(0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let raf = 0;
+    let angulo = 0;
+    let antes = 0;
+    const quadro = (agora: number) => {
+      // Aba em segundo plano: não salta ao voltar.
+      if (antes) angulo = (angulo + (Math.min(agora - antes, 64) / 1000) * (360 / segundosPorVolta)) % 360;
+      antes = agora;
+      posicionar(angulo);
+      raf = requestAnimationFrame(quadro);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf);
+      antes = 0;
+      if (e.isIntersecting) raf = requestAnimationFrame(quadro);
+    });
+    io.observe(raiz.current!);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [segundosPorVolta]);
+
+  const cima = anel.slice(0, NA_FILEIRA_DE_CIMA);
+  const baixo = anel.slice(NA_FILEIRA_DE_CIMA);
+
+  return (
+    <section ref={raiz} className="oh">
+      <div className="oh-stage">
+        <header>
+          <a href="#" className="abs logo in-nav">{marca}<sup aria-hidden>°</sup></a>
+          <nav className="abs menu in-nav" aria-label="Principal">
+            {menu.map((m) => <a key={m.href} href={m.href}>{m.texto}</a>)}
+          </nav>
+          <a href={linkContato} className="abs app in-nav">Fale comigo <ArrowUpRight /></a>
+        </header>
+
+        <h1 className="abs h1">
+          <span className="l1">{titulo[0]} </span>
+          <span className="l2">{titulo[1]}</span>
+        </h1>
+        <p className="abs sub">{subtitulo[0]} <br />{subtitulo[1]}</p>
+        <div className="abs btns">
+          <a href={linkContato} className="btn go">Pedir orçamento <ArrowRight /></a>
+          <a href="#trabalhos" className="btn watch"><i><Images /></i>Ver trabalhos</a>
+        </div>
+
+        <div className="abs scene">
+          <div className="world">
+            {/* Já sai pronta em WebP e fica fora do next/image por viver num palco escalado em 3D. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="man" src={retrato.src} alt={retrato.alt} width={820} height={1270} fetchPriority="high" />
+            <div className="ringwrap" aria-hidden>
+              <div className="orb">
+                <div className="path" />
+                <div className="spin" ref={giro}>
+                  {cima.map((c, i) => (
+                    <Painel key={i} cartao={c} angulo={-18 + (i * 360) / cima.length + CIMA[i % 7][1]} medidas={CIMA[i % 7]} />
+                  ))}
+                  {baixo.map((c, i) => (
+                    <Painel key={i} cartao={c} angulo={14 + (i * 360) / baixo.length + BAIXO[i % 6][1]} medidas={BAIXO[i % 6]} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}

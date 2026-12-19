@@ -1,0 +1,58 @@
+import { Heart, PartyPopper, Sparkles, UserRound } from "lucide-react";
+import { OrbitHero, type CartaoDoAnel } from "@/components/ui/orbit-cards-hero";
+import { ParallaxFloating, type FotoFlutuante } from "@/components/ui/parallax-floating";
+import { linkOrcamento, site } from "@/lib/site";
+
+const foto = (n: string, posicao?: string): CartaoDoAnel => ({ tipo: "foto", src: `/trabalhos/${n}.webp`, posicao });
+
+/* Fotos PROVISÓRIAS, do Unsplash: trocar os arquivos em public/trabalhos pelos trabalhos do Anderson. */
+const anel: CartaoDoAnel[] = [
+  // fileira de cima
+  { tipo: "servico", titulo: "Retratos", texto: "Luz, calma e você.", cor: "linear-gradient(150deg,#b9d4ff,#5e8ff0)", icone: <UserRound /> },
+  foto("02", "50% 28%"),
+  { tipo: "servico", titulo: "Casamentos", texto: "Do sim à pista.", cor: "linear-gradient(150deg,#ffc0d2,#ef6f98)", icone: <Heart /> },
+  foto("05", "50% 48%"),
+  { tipo: "servico", titulo: "Festas", texto: "A noite inteira.", cor: "linear-gradient(150deg,#ffc996,#ff964a)", icone: <PartyPopper /> },
+  foto("09", "50% 42%"),
+  foto("06", "50% 55%"),
+  // fileira de baixo
+  foto("08", "50% 50%"),
+  { tipo: "servico", titulo: "Ensaios", texto: "No seu ritmo.", cor: "linear-gradient(150deg,#d2c3ff,#9c84f4)", icone: <Sparkles /> },
+  foto("07", "50% 30%"),
+  foto("04", "50% 62%"),
+  foto("01", "50% 48%"),
+  foto("10", "50% 45%"),
+];
+
+/* Também PROVISÓRIAS. A ordem é a da abertura: a última é a que fica por cima da pilha. */
+const flutuantes: FotoFlutuante[] = [
+  { src: "/flutuantes/03.webp", alt: "Mesa de festa com flores", x: 8.5, y: 500, largura: 190, altura: 132, profundidade: 16 },
+  { src: "/flutuantes/02.webp", alt: "Retrato de um homem de suéter", x: 21.3, y: 428, largura: 130, altura: 160, profundidade: 34 },
+  { src: "/flutuantes/05.webp", alt: "Corredor da cerimônia com arranjos de flores", x: 88, y: 196, largura: 190, altura: 132, profundidade: 18 },
+  { src: "/flutuantes/06.webp", alt: "Retrato com luz violeta", x: 79.5, y: 392, largura: 134, altura: 166, profundidade: 36 },
+  { src: "/flutuantes/08.webp", alt: "Noivos caminhando ao entardecer", x: 83.5, y: 742, largura: 150, altura: 196, profundidade: 28 },
+  { src: "/flutuantes/04.webp", alt: "Retrato de uma mulher em estúdio", x: 16.5, y: 722, largura: 144, altura: 190, profundidade: 26 },
+  { src: "/flutuantes/01.webp", alt: "Noivos na praia", x: 9.5, y: 246, largura: 168, altura: 224, profundidade: 22, celular: { x: 9, y: 448 } },
+  { src: "/flutuantes/07.webp", alt: "Beijo dos noivos sob chuva de pétalas", x: 92, y: 470, largura: 180, altura: 240, profundidade: 24, celular: { x: 91, y: 438 } },
+];
+
+export function Hero() {
+  return (
+    <OrbitHero
+      marca={site.marca}
+      menu={[
+        { texto: "Trabalhos", href: "#trabalhos" },
+        { texto: "Serviços", href: "#servicos" },
+        { texto: "Sobre", href: "#sobre" },
+        { texto: "Contato", href: "#contato" },
+      ]}
+      linkContato={linkOrcamento}
+      titulo={["A luz certa", "no momento exato."]}
+      subtitulo={["Retratos, casamentos e festas fotografados", "por Anderson, com calma e olhar atento."]}
+      retrato={{ src: "/anderson.webp", alt: "Anderson, fotógrafo, de terno e gravata, olhando para a câmera" }}
+      anel={anel}
+    >
+      <ParallaxFloating fotos={flutuantes} />
+    </OrbitHero>
+  );
+}

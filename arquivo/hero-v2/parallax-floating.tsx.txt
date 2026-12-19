@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect, useRef, type CSSProperties } from "react";
+
+export interface FotoFlutuante {
+  src: string;
+  alt: string;
+  /** Centro da foto: x em % da largura da tela, y em px do palco da Hero. */
+  x: number;
+  y: number;
+  /** Tamanho em px do palco da Hero. */
+  largura: number;
+  altura: number;
+  /** Quanto a foto acompanha o mouse. Maior = parece mais perto. */
+  profundidade: number;
+  /** Posição no celular (largura de 390). Sem isso, a foto sai de cena depois da abertura. */
+  celular?: { x: number; y: number };
+}
+
+/**
+ * Fotos soltas que seguem o mouse em profundidades diferentes.
+ * Adaptado de parallax-floating, de Daniel Petho (21st.dev). A abertura é toda em CSS (hero.css).
+ */
+export function ParallaxFloating({ fotos }: { fotos: FotoFlutuante[] }) {
+  const raiz = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const itens = Array.from(raiz.current!.querySelectorAll<HTMLElement>(".ft-par"), (el) => ({
+      el, p: Number(el.dataset.profundidade), x: 0, y: 0,
+    }));
+    let alvoX = 0;
+    let alvoY = 0;
+    let raf = 0;
+    let antes = 0;
+    const quadro = (agora: number) => {
+      // Suavização igual em telas de 60 ou 144 Hz.
+      const k = 1 - Math.exp(-Math.min(agora - antes, 64) / 260);
+      antes = agora;
+      let mexendo = false;
+      for (const i of itens) {
+        const dx = alvoX * i.p - i.x;
+        const dy = alvoY * i.p - i.y;
+        i.x += dx * k;
+        i.y += dy * k;
+        if (Math.abs(dx) + Math.abs(dy) > 0.05) mexendo = true;
+        i.el.style.transform = `translate3d(${i.x.toFixed(2)}px,${i.y.toFixed(2)}px,0)`;
+      }
+      raf = mexendo ? requestAnimationFrame(quadro) : 0;
+    };
+    const mover = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      // As fotos fogem do cursor, como objetos à frente da câmera.
+      alvoX = 1 - (2 * e.clientX) / window.innerWidth;
+      alvoY = 1 - (2 * e.clientY) / window.innerHeight;
+      if (!raf) {
+        antes = performance.now();
+        raf = requestAnimationFrame(quadro);
+      }
+    };
+    window.addEventListener("pointermove", mover, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", mover);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <div ref={raiz} className="ft">
+      {fotos.map((f, i) => (
+        <div
+          key={f.src}
+          className="ft-foto"
+          style={{
+            "--dx": f.x, "--dy": f.y, "--dw": f.largura, "--dh": f.altura, "--i": i, "--ultima": fotos.length - 1,
+            "--giro": `${[-7, 5, -3, 8, -5, 4, -8, 2][i % 8]}deg`,
+            "--mx": f.celular?.x ?? (f.x < 50 ? -40 : 140), "--my": f.celular?.y ?? 420,
+          } as CSSProperties}
+        >
+          <div className="ft-par" data-profundidade={f.profundidade}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={f.src} alt={f.alt} width={f.largura} height={f.altura} fetchPriority="high" draggable={false} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

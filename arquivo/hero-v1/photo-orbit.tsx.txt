@@ -1,0 +1,134 @@
+"use client";
+
+import { useEffect, useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { cn } from "@/lib/utils";
+
+/** Cada foto é fatiada em tiras verticais presas a um cilindro; é isso que a faz curvar. */
+const TIRAS = 7;
+
+type PhotoOrbitProps = {
+  fotos: string[];
+  /** Segundos para uma volta completa. */
+  segundosPorVolta?: number;
+  /** Para o giro e mostra as fotos em cor. */
+  congelado?: boolean;
+  /** Fica no centro do anel: as fotos passam por trás e pela frente. */
+  children: ReactNode;
+  className?: string;
+};
+
+export function PhotoOrbit({
+  fotos,
+  segundosPorVolta = 60,
+  congelado = false,
+  children,
+  className,
+}: PhotoOrbitProps) {
+  const cena = useRef<HTMLDivElement>(null);
+  const anel = useRef<HTMLDivElement>(null);
+  const congeladoRef = useRef(congelado);
+  const arraste = useRef({ ativo: false, x: 0, angulo: 0, impulso: 0 });
+  const visivel = useInView(cena);
+  const semMovimento = useReducedMotion();
+
+  useEffect(() => {
+    congeladoRef.current = congelado;
+  }, [congelado]);
+
+  useEffect(() => {
+    if (!visivel) return;
+    const cruzeiro = semMovimento ? 0 : 360 / segundosPorVolta;
+    const a = arraste.current;
+    let velocidade = cruzeiro;
+    let antes = performance.now();
+    let quadro = 0;
+
+    const passo = (agora: number) => {
+      const dt = Math.min((agora - antes) / 1000, 0.05);
+      antes = agora;
+      // Congela na hora (é um disparo) e retoma devagar.
+      const alvo = congeladoRef.current || a.ativo ? 0 : cruzeiro;
+      velocidade = alvo === 0 ? 0 : velocidade + (alvo - velocidade) * (1 - Math.exp(-dt * 1.6));
+      if (!a.ativo) {
+        a.angulo += (velocidade + a.impulso) * dt;
+        a.impulso *= Math.exp(-dt * 2.6);
+      }
+      if (anel.current) anel.current.style.transform = `rotateY(${a.angulo.toFixed(3)}deg)`;
+      quadro = requestAnimationFrame(passo);
+    };
+    quadro = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(quadro);
+  }, [visivel, semMovimento, segundosPorVolta]);
+
+  const aoPressionar = (e: PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("button, a")) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    Object.assign(arraste.current, { ativo: true, x: e.clientX, impulso: 0 });
+  };
+  const aoMover = (e: PointerEvent<HTMLDivElement>) => {
+    const a = arraste.current;
+    if (!a.ativo) return;
+    const graus = (e.clientX - a.x) * 0.14;
+    a.x = e.clientX;
+    a.angulo += graus;
+    a.impulso = Math.max(-140, Math.min(140, a.impulso * 0.7 + graus * 18));
+  };
+  const aoSoltar = () => {
+    arraste.current.ativo = false;
+  };
+
+  const passoFoto = 360 / fotos.length;
+  const arco = passoFoto * 0.62;
+  const arcoTira = arco / TIRAS;
+  const rad = Math.PI / 180;
+
+  return (
+    <div
+      ref={cena}
+      className={cn("orbita", className)}
+      data-congelado={congelado || undefined}
+      onPointerDown={aoPressionar}
+      onPointerMove={aoMover}
+      onPointerUp={aoSoltar}
+      onPointerCancel={aoSoltar}
+    >
+      <div className="orbita-mundo">
+        {children}
+        <div className="orbita-eixo" aria-hidden="true">
+          <div ref={anel} className="orbita-anel">
+            {fotos.map((foto, f) => (
+              <div
+                key={foto}
+                className="orbita-foto"
+                style={
+                  {
+                    "--foto": `url(${foto})`,
+                    "--largura": `calc(var(--raio) * ${(arco * rad).toFixed(4)})`,
+                    "--ordem": f,
+                  } as CSSProperties
+                }
+              >
+                {Array.from({ length: TIRAS }, (_, t) => {
+                  const angulo = f * passoFoto - arco / 2 + arcoTira * (t + 0.5);
+                  return (
+                    <div
+                      key={t}
+                      className="orbita-tira"
+                      style={{
+                        // 2px a mais de cada tira cobrem a emenda com a vizinha.
+                        width: `calc(var(--largura) / ${TIRAS} + 2px)`,
+                        backgroundPositionX: `calc(var(--largura) * ${(-t / TIRAS).toFixed(5)} + 1px)`,
+                        transform: `translate(-50%, -50%) rotateY(${angulo.toFixed(3)}deg) translateZ(var(--raio))`,
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
