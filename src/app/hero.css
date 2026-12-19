@@ -1,0 +1,68 @@
+/* Hero: clicar numa foto dispara o flash e a leva para o centro.
+   --s escala tudo a partir de um palco de 1440x900 (desktop) ou 390x844 (celular). */
+.hv{--s:min(tan(atan2(100vw,1440px)),tan(atan2(100svh,900px)));--u:calc(1px * var(--s));position:relative;background:#fbfaf7}
+.hv-palco{position:relative;height:100svh;min-height:480px;overflow:hidden;color:#121212}
+.hv a:focus-visible,.hv button:focus-visible{outline:2px solid #121212;outline-offset:4px}
+.hv svg{display:block;width:15px;height:15px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+
+/* texto */
+.hv-texto{position:absolute;z-index:2;left:0;right:0;top:calc(112 * var(--u));text-align:center;pointer-events:none}
+.hv h1{font-family:var(--fonte-titulo),serif;font-variation-settings:"opsz" 72;font-size:calc(92 * var(--u));line-height:.95}
+.hv-l1,.hv-l2{display:block;white-space:nowrap}
+.hv-l1{font-weight:500;letter-spacing:-.065em;word-spacing:.08em;animation:hv-sobe 1s cubic-bezier(.2,.8,.2,1) 1.45s backwards}
+.hv-l2{font-style:italic;font-weight:400;letter-spacing:-.06em;word-spacing:.08em;animation:hv-sobe 1s cubic-bezier(.2,.8,.2,1) 1.6s backwards}
+.hv-texto p{margin-top:calc(24 * var(--u));font-size:max(15px,calc(17.5 * var(--u)));line-height:1.35;color:#5f5e5b;letter-spacing:-.01em;animation:hv-sobe .9s cubic-bezier(.2,.8,.2,1) 1.8s backwards}
+.hv-botoes{margin-top:calc(22 * var(--u));display:flex;justify-content:center;gap:12px;animation:hv-sobe .9s cubic-bezier(.2,.8,.2,1) 1.95s backwards}
+.hv-btn{display:flex;align-items:center;gap:8px;height:max(42px,calc(48 * var(--u)));padding:0 24px;border-radius:99px;font-size:15px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;pointer-events:auto;transition:scale .2s}
+.hv-btn:active{scale:.97}
+.hv-cheio{background:#141414;color:#fff}
+.hv-cheio:hover svg{transform:translateX(3px)}
+.hv-claro{background:#fdfdfc;box-shadow:inset 0 0 0 1px #e4e2dc}
+
+/* fotos das laterais: centro em --x (vw) e --y, tamanho --w x --h */
+.hv-foto{position:absolute;z-index:1;left:calc(var(--x) * 1vw);top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u));height:calc(var(--h) * var(--u));margin:calc(var(--h) * -.5 * var(--u)) 0 0 calc(var(--w) * -.5 * var(--u));animation:hv-clique .22s ease-out calc(.15s + var(--i) * .13s) backwards,hv-espalha 1.35s cubic-bezier(.7,0,.12,1) calc(1.3s + (4 - var(--i)) * .04s) backwards}
+.hv-f1{--x:10.5;--y:262;--w:206;--h:266}
+.hv-f2{--x:16.6;--y:640;--w:268;--h:190}
+.hv-f3{--x:84.6;--y:530;--w:206;--h:266}
+.hv-f4{--x:92.2;--y:800;--w:150;--h:186}
+.hv-f5{--x:88.6;--y:228;--w:236;--h:168}
+.hv-foto button{display:block;width:100%;height:100%;border-radius:calc(16 * var(--u));overflow:hidden;background:#e6e6e3;cursor:pointer;transition:scale .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 44px -26px rgba(40,35,25,.45)}
+.hv-foto img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.hv-foto button:hover img{scale:1.05}
+.hv-foto button[data-vez]{scale:1.06}
+
+/* foto central */
+.hv-centro{position:absolute;z-index:3;inset:0;pointer-events:none;animation:hv-clique .22s ease-out .8s backwards,hv-abre 1.35s cubic-bezier(.7,0,.12,1) 1.26s backwards}
+.hv-quadro{--w:calc(600 * var(--u));--h:calc(386 * var(--u));--t:calc(452 * var(--u));position:absolute;left:50%;translate:-50% 0;top:var(--t);width:var(--w);height:var(--h);border-radius:calc(22 * var(--u));overflow:hidden;background:#e6e6e3;box-shadow:0 40px 70px -44px rgba(40,35,25,.6)}
+.hv-quadro>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv-revela{animation:hv-revela .8s cubic-bezier(.2,.8,.2,1) backwards}
+.hv-flash{position:absolute;inset:0;background:#fff;opacity:0;animation:hv-flash .55s ease-out}
+
+/* movimento */
+@keyframes hv-sobe{from{opacity:0;translate:0 22px;filter:blur(10px)}}
+@keyframes hv-clique{from{opacity:0;scale:1.12}}
+@keyframes hv-espalha{from{transform:translate(calc((50 - var(--x)) * 1vw),calc(50svh - var(--y) * var(--u))) rotate(var(--giro)) scale(calc(390 / var(--h)))}}
+@keyframes hv-abre{from{transform:translateY(calc(50svh - 645 * var(--u))) rotate(-3deg)}}
+@keyframes hv-revela{from{opacity:0;scale:1.08}}
+@keyframes hv-flash{0%{opacity:.95}100%{opacity:0}}
+
+/* celular e telas em pé: as cinco fotos viram uma fileira embaixo */
+@media (max-width:1023px),(max-aspect-ratio:1/1){
+  .hv{--s:min(tan(atan2(100vw,390px)),tan(atan2(100svh,780px)))}
+  .hv-texto{top:calc(74px + 44 * var(--u))}
+  .hv h1{font-size:calc(40 * var(--u));line-height:1}
+  .hv-texto p{max-width:20em;margin:calc(14 * var(--u)) auto 0;font-size:max(14.5px,calc(15.5 * var(--u)))}
+  .hv-botoes{margin-top:calc(16 * var(--u));gap:8px}
+  .hv-btn{height:max(44px,calc(44 * var(--u)));padding:0 18px}
+  .hv-quadro{--w:calc(342 * var(--u));--t:calc(54px + 300 * var(--u));--h:calc(100svh - var(--t) - 128 * var(--u));border-radius:calc(18 * var(--u))}
+  .hv-foto{--w:62;--h:78;top:auto;bottom:calc(22 * var(--u));margin-top:0}
+  .hv-foto button{border-radius:calc(12 * var(--u))}
+  .hv-foto{left:calc(50vw + (var(--x) - 50) * 3.9 * var(--u))}
+  .hv-f1{--x:14}.hv-f2{--x:32}.hv-f3{--x:50}.hv-f4{--x:68}.hv-f5{--x:86}
+  @keyframes hv-espalha{from{transform:translate(calc((50 - var(--x)) * 3.9 * var(--u)),calc(-50svh + 61 * var(--u))) rotate(var(--giro)) scale(4.2)}}
+  @keyframes hv-abre{from{transform:rotate(-3deg) scale(.8)}}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hv *,.hv *::after{animation:none!important;transition:none!important}
+}
