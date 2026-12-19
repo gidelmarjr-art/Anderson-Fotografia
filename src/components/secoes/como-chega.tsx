@@ -77,6 +77,7 @@ export function ComoChega() {
             </li>
           ))}
         </ol>
+        <p className="cc-desce" data-fim={etapa === etapas.length - 1 || undefined}><i aria-hidden />Role para ver as etapas</p>
         <nav aria-label="Etapas" className="cc-passos">
           {etapas.map((e, i) => (
             <button key={e.titulo} type="button" aria-current={i === etapa ? "step" : undefined} data-feita={i <= etapa || undefined} onClick={() => ir(i)}>

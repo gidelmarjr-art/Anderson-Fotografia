@@ -50,7 +50,7 @@ export function WorkWall({ fotos, velocidade = 2.4 }: WorkWallProps) {
 
     const medir = () => {
       const L = el.clientWidth;
-      const base = L < 1024 ? (L < 640 ? 1500 : 1350) : Math.max(1000, Math.min(L, window.innerHeight * 2));
+      const base = L < 1024 ? (L < 640 ? Math.min(1500, el.clientHeight * 9) : 1350) : Math.max(1000, Math.min(L, window.innerHeight * 2));
       const p = base * 0.42;
       raio = p * 1.6;
       el.style.perspective = `${p}px`;
