@@ -7,7 +7,7 @@ import { EdgeBlurMarquee } from "@/components/ui/edge-blur-marquee";
 import { sobe } from "@/components/ui/editorial-collage";
 import { ancora, tipos } from "@/lib/projetos";
 
-/* Fotos PROVISÓRIAS, do Unsplash (640x480). Trocar os arquivos em public/imagens/biblioteca. */
+/* Fotos dos projetos da biblioteca (640x480), em public/imagens/biblioteca. */
 const fotos = Array.from({ length: 12 }, (_, i) => `/imagens/biblioteca/${String(i + 1).padStart(2, "0")}.webp`);
 
 /** Entrada da biblioteca na página inicial. */

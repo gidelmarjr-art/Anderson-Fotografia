@@ -1,252 +1,1020 @@
 {
- "casamento-ao-ar-livre": [
+ "batismo-na-capela": [
   {
    "nome": "01",
-   "largura": 1333,
+   "largura": 1334,
    "altura": 2000,
-   "cor": "rgb(94 91 87)"
+   "cor": "rgb(157 139 121)"
   },
   {
    "nome": "02",
-   "largura": 900,
-   "altura": 601,
-   "cor": "rgb(190 177 177)"
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(107 101 89)"
   },
   {
    "nome": "03",
-   "largura": 900,
-   "altura": 600,
-   "cor": "rgb(176 160 153)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(189 165 140)"
   },
   {
    "nome": "04",
-   "largura": 900,
-   "altura": 601,
-   "cor": "rgb(152 145 115)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(160 140 119)"
   },
   {
    "nome": "05",
-   "largura": 1333,
-   "altura": 2000,
-   "cor": "rgb(153 158 158)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(159 139 125)"
   },
   {
    "nome": "06",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(169 161 148)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(168 143 121)"
   },
   {
    "nome": "07",
-   "largura": 900,
-   "altura": 600,
-   "cor": "rgb(80 70 62)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(167 138 112)"
   },
   {
    "nome": "08",
-   "largura": 900,
-   "altura": 1350,
-   "cor": "rgb(58 59 54)"
-  }
- ],
- "dia-de-prova": [
-  {
-   "nome": "01",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(115 121 116)"
-  },
-  {
-   "nome": "02",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(115 62 63)"
-  },
-  {
-   "nome": "03",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(23 47 52)"
-  },
-  {
-   "nome": "04",
-   "largura": 1000,
-   "altura": 584,
-   "cor": "rgb(145 187 32)"
-  }
- ],
- "ensaio-na-rua": [
-  {
-   "nome": "01",
-   "largura": 900,
-   "altura": 1350,
-   "cor": "rgb(32 109 142)"
-  },
-  {
-   "nome": "02",
-   "largura": 900,
-   "altura": 1350,
-   "cor": "rgb(132 152 161)"
-  },
-  {
-   "nome": "03",
-   "largura": 640,
-   "altura": 800,
-   "cor": "rgb(121 77 83)"
-  }
- ],
- "festa-de-15-anos": [
-  {
-   "nome": "01",
-   "largura": 1000,
-   "altura": 1294,
-   "cor": "rgb(165 170 176)"
-  },
-  {
-   "nome": "02",
-   "largura": 900,
-   "altura": 600,
-   "cor": "rgb(122 114 102)"
-  },
-  {
-   "nome": "03",
-   "largura": 1000,
-   "altura": 668,
-   "cor": "rgb(169 168 167)"
-  },
-  {
-   "nome": "04",
    "largura": 2000,
-   "altura": 1335,
-   "cor": "rgb(171 158 134)"
+   "altura": 1334,
+   "cor": "rgb(148 125 102)"
   },
   {
-   "nome": "05",
-   "largura": 900,
-   "altura": 601,
-   "cor": "rgb(160 156 126)"
+   "nome": "09",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(152 140 117)"
+  },
+  {
+   "nome": "10",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(146 130 113)"
   }
  ],
- "infancia": [
+ "casamento-vanessa-e-lucas": [
   {
    "nome": "01",
-   "largura": 1000,
-   "altura": 1506,
-   "cor": "rgb(100 98 74)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(130 103 89)"
   },
   {
    "nome": "02",
-   "largura": 1000,
-   "altura": 692,
-   "cor": "rgb(112 132 93)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(168 162 160)"
   },
   {
    "nome": "03",
-   "largura": 1000,
-   "altura": 668,
-   "cor": "rgb(194 183 199)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(90 77 73)"
   },
   {
    "nome": "04",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(135 126 114)"
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(183 172 169)"
   },
   {
    "nome": "05",
-   "largura": 1000,
-   "altura": 691,
-   "cor": "rgb(202 177 173)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(120 88 69)"
   },
   {
    "nome": "06",
-   "largura": 1000,
-   "altura": 668,
-   "cor": "rgb(54 56 57)"
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(179 139 108)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(137 103 85)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(154 123 106)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(195 162 140)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(171 128 94)"
   }
  ],
- "noite-de-show": [
+ "copa-feminina-de-volei": [
+  {
+   "nome": "01",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(170 167 164)"
+  },
+  {
+   "nome": "02",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(83 81 78)"
+  },
+  {
+   "nome": "03",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(70 72 65)"
+  },
+  {
+   "nome": "04",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(142 145 143)"
+  },
+  {
+   "nome": "05",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(182 190 184)"
+  },
+  {
+   "nome": "06",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(113 118 114)"
+  },
+  {
+   "nome": "07",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(139 157 148)"
+  },
+  {
+   "nome": "08",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(85 87 83)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(113 118 111)"
+  }
+ ],
+ "encontro-da-gratidao": [
   {
    "nome": "01",
    "largura": 2000,
-   "altura": 1335,
-   "cor": "rgb(37 50 76)"
+   "altura": 1334,
+   "cor": "rgb(170 168 166)"
   },
   {
    "nome": "02",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(39 20 40)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(165 159 156)"
   },
   {
    "nome": "03",
-   "largura": 640,
-   "altura": 800,
-   "cor": "rgb(136 91 72)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(146 124 115)"
   },
   {
    "nome": "04",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(25 25 34)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(169 159 153)"
   },
   {
    "nome": "05",
-   "largura": 640,
-   "altura": 800,
-   "cor": "rgb(132 72 58)"
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(162 155 145)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(157 153 149)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(151 145 141)"
+  },
+  {
+   "nome": "08",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(147 140 134)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(159 160 156)"
   }
  ],
- "palestra-e-equipe": [
+ "formatura-do-abc": [
   {
    "nome": "01",
-   "largura": 1000,
-   "altura": 562,
-   "cor": "rgb(157 142 129)"
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(116 76 55)"
   },
   {
    "nome": "02",
-   "largura": 1000,
-   "altura": 714,
-   "cor": "rgb(39 45 46)"
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(154 133 128)"
   },
   {
    "nome": "03",
-   "largura": 1000,
-   "altura": 667,
-   "cor": "rgb(85 67 60)"
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(156 136 130)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(129 124 126)"
+  },
+  {
+   "nome": "05",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(91 94 88)"
+  },
+  {
+   "nome": "06",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(114 74 53)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(61 68 70)"
   }
  ],
- "retratos-em-estudio": [
+ "gestante-no-por-do-sol": [
+  {
+   "nome": "01",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(130 92 55)"
+  },
+  {
+   "nome": "02",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(124 104 66)"
+  },
+  {
+   "nome": "03",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(102 84 63)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(109 95 75)"
+  },
+  {
+   "nome": "05",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(116 100 81)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(109 93 74)"
+  },
+  {
+   "nome": "07",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(163 132 88)"
+  },
+  {
+   "nome": "08",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(118 91 60)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(102 86 64)"
+  },
+  {
+   "nome": "10",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(132 99 70)"
+  },
+  {
+   "nome": "11",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(129 103 77)"
+  }
+ ],
+ "pre-wedding-arthur-e-mari": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(156 143 126)"
+  },
+  {
+   "nome": "02",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(118 118 118)"
+  },
+  {
+   "nome": "03",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(159 167 171)"
+  },
+  {
+   "nome": "04",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(123 120 119)"
+  },
+  {
+   "nome": "05",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(162 151 144)"
+  },
+  {
+   "nome": "06",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(94 105 103)"
+  },
+  {
+   "nome": "07",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(75 65 53)"
+  },
+  {
+   "nome": "08",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(142 130 124)"
+  },
+  {
+   "nome": "09",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(162 153 155)"
+  },
+  {
+   "nome": "10",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(62 52 38)"
+  }
+ ],
+ "quinze-anos-em-azul": [
   {
    "nome": "01",
    "largura": 1333,
    "altura": 2000,
-   "cor": "rgb(54 48 48)"
+   "cor": "rgb(137 136 141)"
   },
   {
    "nome": "02",
-   "largura": 900,
-   "altura": 1125,
-   "cor": "rgb(107 110 160)"
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(158 157 158)"
   },
   {
    "nome": "03",
    "largura": 1333,
    "altura": 2000,
-   "cor": "rgb(41 34 29)"
+   "cor": "rgb(111 115 119)"
   },
   {
    "nome": "04",
-   "largura": 640,
-   "altura": 800,
-   "cor": "rgb(158 121 106)"
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(123 136 130)"
   },
   {
    "nome": "05",
-   "largura": 640,
-   "altura": 800,
-   "cor": "rgb(134 128 123)"
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(102 98 105)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(195 149 109)"
+  },
+  {
+   "nome": "07",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(114 108 137)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(98 110 142)"
+  }
+ ],
+ "safari-de-um-ano": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(101 95 51)"
+  },
+  {
+   "nome": "02",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(152 141 101)"
+  },
+  {
+   "nome": "03",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(136 115 63)"
+  },
+  {
+   "nome": "04",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(108 108 53)"
+  },
+  {
+   "nome": "05",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(107 109 57)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(70 72 63)"
+  },
+  {
+   "nome": "07",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(74 74 72)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(166 157 88)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(171 142 84)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(132 119 61)"
+  }
+ ],
+ "show-no-festival-de-musica": [
+  {
+   "nome": "01",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(52 31 42)"
+  },
+  {
+   "nome": "02",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(32 56 85)"
+  },
+  {
+   "nome": "03",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(61 31 42)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(50 34 74)"
+  },
+  {
+   "nome": "05",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(61 34 34)"
+  },
+  {
+   "nome": "06",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(66 39 84)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(37 21 48)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(42 31 30)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(154 136 106)"
+  }
+ ],
+ "bodas-de-prata": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(151 144 148)"
+  },
+  {
+   "nome": "02",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(137 124 107)"
+  },
+  {
+   "nome": "03",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(144 123 117)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(122 74 79)"
+  },
+  {
+   "nome": "05",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(64 54 50)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(52 42 42)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(135 129 125)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(131 129 135)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(89 84 80)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(38 37 43)"
+  }
+ ],
+ "campanha-da-corrida": [
+  {
+   "nome": "01",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(148 145 106)"
+  },
+  {
+   "nome": "02",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(172 167 58)"
+  },
+  {
+   "nome": "03",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(132 120 72)"
+  },
+  {
+   "nome": "04",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(159 157 121)"
+  },
+  {
+   "nome": "05",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(152 142 120)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(136 131 28)"
+  },
+  {
+   "nome": "07",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(154 160 6)"
+  },
+  {
+   "nome": "08",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(155 149 111)"
+  },
+  {
+   "nome": "09",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(138 126 94)"
+  }
+ ],
+ "casamento-abner-e-lorena": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(149 136 114)"
+  },
+  {
+   "nome": "02",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(152 127 110)"
+  },
+  {
+   "nome": "03",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(185 147 126)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(179 138 117)"
+  },
+  {
+   "nome": "05",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(196 154 124)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(205 164 138)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(146 141 142)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(144 115 108)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(179 160 149)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(174 148 126)"
+  }
+ ],
+ "confraternizacao-a-fantasia": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(70 64 62)"
+  },
+  {
+   "nome": "02",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(133 126 122)"
+  },
+  {
+   "nome": "03",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(129 122 117)"
+  },
+  {
+   "nome": "04",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(148 141 134)"
+  },
+  {
+   "nome": "05",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(140 132 127)"
+  },
+  {
+   "nome": "06",
+   "largura": 1334,
+   "altura": 2000,
+   "cor": "rgb(47 56 63)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(57 56 54)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(65 59 56)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(89 76 54)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(125 84 47)"
+  }
+ ],
+ "noventa-anos-de-natalicia": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(132 132 136)"
+  },
+  {
+   "nome": "02",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(155 155 157)"
+  },
+  {
+   "nome": "03",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(105 100 99)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(117 118 123)"
+  },
+  {
+   "nome": "05",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(115 113 115)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(120 119 126)"
+  },
+  {
+   "nome": "07",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(82 74 69)"
+  },
+  {
+   "nome": "08",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(130 129 131)"
+  },
+  {
+   "nome": "09",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(137 131 129)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1334,
+   "cor": "rgb(71 65 67)"
+  }
+ ],
+ "pre-wedding-dani-e-lucas": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(169 133 86)"
+  },
+  {
+   "nome": "02",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(96 133 148)"
+  },
+  {
+   "nome": "03",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(151 123 85)"
+  },
+  {
+   "nome": "04",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(108 89 76)"
+  },
+  {
+   "nome": "05",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(134 117 86)"
+  },
+  {
+   "nome": "06",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(97 98 71)"
+  },
+  {
+   "nome": "07",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(143 134 126)"
+  },
+  {
+   "nome": "08",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(160 88 89)"
+  },
+  {
+   "nome": "09",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(106 51 47)"
+  },
+  {
+   "nome": "10",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(119 111 87)"
+  },
+  {
+   "nome": "11",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(98 90 79)"
+  }
+ ],
+ "turma-de-odontologia": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1333,
+   "cor": "rgb(107 106 91)"
+  },
+  {
+   "nome": "02",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(136 122 114)"
+  },
+  {
+   "nome": "03",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(156 148 145)"
+  },
+  {
+   "nome": "04",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(133 126 123)"
+  },
+  {
+   "nome": "05",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(133 144 144)"
+  },
+  {
+   "nome": "06",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(136 118 112)"
+  },
+  {
+   "nome": "07",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(36 33 31)"
+  },
+  {
+   "nome": "08",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(132 133 131)"
+  },
+  {
+   "nome": "09",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(132 140 132)"
+  },
+  {
+   "nome": "10",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(122 117 112)"
+  },
+  {
+   "nome": "11",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(63 59 59)"
   }
  ]
 }

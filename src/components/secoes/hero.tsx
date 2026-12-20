@@ -2,7 +2,7 @@ import { HeroGaleria, type FotoDaHero } from "@/components/ui/hero-galeria";
 import { linkOrcamento } from "@/lib/site";
 
 /*
- * Fotos PROVISÓRIAS, do Unsplash. Para trocar, substitua em public/imagens/hero:
+ * Fotos dos trabalhos do Anderson, em public/imagens/hero:
  * nome.webp (1920x1200, vai ao centro) e nome-p.webp (pequena, até 760px de largura).
  */
 const foto = (nome: string, dados: Omit<FotoDaHero, "id" | "grande" | "pequena">): FotoDaHero => ({
@@ -10,12 +10,12 @@ const foto = (nome: string, dados: Omit<FotoDaHero, "id" | "grande" | "pequena">
 });
 
 const fotos: FotoDaHero[] = [
-  foto("casamento", { categoria: "Casamentos", alt: "Beijo dos noivos sob chuva de pétalas", foco: "50% 40%" }),
-  foto("retrato", { categoria: "Ensaios", alt: "Retrato de uma mulher em estúdio", foco: "50% 32%" }),
-  foto("evento", { categoria: "Eventos", alt: "Mesa de festa com flores coloridas", foco: "55% 50%" }),
-  foto("ensaio", { categoria: "Ensaios", alt: "Casal abraçado na praia", foco: "50% 45%" }),
-  foto("corporativo", { categoria: "Corporativo", alt: "Retrato profissional de um homem", foco: "50% 18%" }),
-  foto("festa", { categoria: "Eventos", alt: "Chuva de papel picado sobre o público", foco: "60% 50%" }),
+  foto("casamento", { categoria: "Casamentos", alt: "Noiva colocando a aliança no noivo diante do altar", foco: "60% 45%" }),
+  foto("ensaio", { categoria: "Pré-wedding", alt: "Casal se beijando na janela de uma casa de madeira amarela", foco: "50% 50%" }),
+  foto("show", { categoria: "Shows", alt: "Cantora de roxo no palco, diante de flores iluminadas", foco: "50% 50%" }),
+  foto("gestante", { categoria: "Gestante", alt: "Casal abraçado dentro do lago, ao pôr do sol", foco: "45% 50%" }),
+  foto("bodas", { categoria: "Bodas", alt: "Casal comemorando 25 anos de casados diante do telão", foco: "50% 45%" }),
+  foto("quinze", { categoria: "15 anos", alt: "Debutante cortando o bolo sob chuva de papel prateado", foco: "55% 50%" }),
 ];
 
 export function Hero() {

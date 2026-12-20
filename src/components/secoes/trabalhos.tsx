@@ -1,16 +1,16 @@
 import { FanGallery, type FotoDoLeque } from "@/components/ui/fan-gallery";
 
-/* Fotos PROVISÓRIAS, do Unsplash (620x800). Trocar os arquivos em public/imagens/trabalhos pelos trabalhos do Anderson. */
+/* Fotos dos trabalhos do Anderson (620x800), em public/imagens/trabalhos. */
 const fotos: FotoDoLeque[] = [
-  { src: "/imagens/trabalhos/casamento.webp", alt: "Noivos caminhando ao entardecer", titulo: "Casamentos", etiquetas: ["Externas", "Fim de tarde"] },
-  { src: "/imagens/trabalhos/infantil.webp", alt: "Menina sorrindo com o rosto pintado", titulo: "Infantil", etiquetas: ["Ao ar livre", "Espontâneas"] },
-  { src: "/imagens/trabalhos/esportes.webp", alt: "Pelotão de ciclistas em prova de rua", titulo: "Esportes", etiquetas: ["Provas", "Ação"] },
-  { src: "/imagens/trabalhos/ensaio.webp", alt: "Retrato de uma mulher ruiva", titulo: "Ensaios", etiquetas: ["Retrato", "Luz natural"] },
-  { src: "/imagens/trabalhos/evento.webp", alt: "Pista de dança com luzes rosas", titulo: "Eventos", etiquetas: ["Festa", "Pista"] },
-  { src: "/imagens/trabalhos/corporativo.webp", alt: "Apresentação para uma equipe no escritório", titulo: "Corporativo", etiquetas: ["Palestras", "Equipes"] },
-  { src: "/imagens/trabalhos/quinze-anos.webp", alt: "Sapatos brilhantes de festa", titulo: "15 anos", etiquetas: ["Detalhes", "Making of"] },
-  { src: "/imagens/trabalhos/ensaio-rua.webp", alt: "Jovem rindo diante de uma parede azul", titulo: "Ensaios", etiquetas: ["Na rua", "Cores"] },
-  { src: "/imagens/trabalhos/cerimonia.webp", alt: "Arranjos de flores no corredor da cerimônia", titulo: "Casamentos", etiquetas: ["Cerimônia", "Decoração"] },
+  { src: "/imagens/trabalhos/casamento.webp", alt: "Noiva sorrindo, sentada em um sofá branco", titulo: "Casamentos", etiquetas: ["Making of", "Retrato"] },
+  { src: "/imagens/trabalhos/infantil.webp", alt: "Bebê de roupa de explorador na piscina de bolinhas", titulo: "Infantil", etiquetas: ["Aniversário", "Brincadeiras"] },
+  { src: "/imagens/trabalhos/esportes.webp", alt: "Jogadoras disputando a bola na rede de vôlei", titulo: "Esportes", etiquetas: ["Vôlei", "Ação"] },
+  { src: "/imagens/trabalhos/ensaio.webp", alt: "Estudante de Odontologia de jaleco, no estúdio", titulo: "Ensaios", etiquetas: ["Formandos", "Estúdio"] },
+  { src: "/imagens/trabalhos/evento.webp", alt: "Mulheres dançando durante um encontro", titulo: "Eventos", etiquetas: ["Encontro", "Dança"] },
+  { src: "/imagens/trabalhos/corporativo.webp", alt: "Duas pessoas fantasiadas dançando na pista iluminada", titulo: "Corporativo", etiquetas: ["Confraternização", "Fantasia"] },
+  { src: "/imagens/trabalhos/quinze-anos.webp", alt: "Debutante de vestido azul e coroa", titulo: "15 anos", etiquetas: ["Ensaio", "Festa"] },
+  { src: "/imagens/trabalhos/ensaio-rua.webp", alt: "Casal diante de uma parede de madeira azul", titulo: "Pré-wedding", etiquetas: ["Ao ar livre", "Cores"] },
+  { src: "/imagens/trabalhos/cerimonia.webp", alt: "Noiva assinando a certidão de casamento", titulo: "Casamentos", etiquetas: ["Civil", "Cerimônia"] },
 ];
 
 export function Trabalhos() {
