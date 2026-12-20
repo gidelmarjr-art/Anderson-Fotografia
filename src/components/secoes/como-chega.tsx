@@ -27,7 +27,8 @@ export function ComoChega() {
     let raf = 0;
     const ler = () => {
       raf = 0;
-      const r = trilho.current!.getBoundingClientRect();
+      if (!trilho.current) return; // a página está sendo trocada
+      const r = trilho.current.getBoundingClientRect();
       const andou = -r.top / Math.max(1, r.height - window.innerHeight);
       setEtapa(Math.min(etapas.length - 1, Math.max(0, Math.floor(andou * etapas.length))));
     };

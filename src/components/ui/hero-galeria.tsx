@@ -62,7 +62,7 @@ export function HeroGaleria({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let t = 0;
     let passo = 0;
-    const livre = () => !document.hidden && raiz.current!.getBoundingClientRect().bottom > window.innerHeight * 0.5;
+    const livre = () => !document.hidden && (raiz.current?.getBoundingClientRect().bottom ?? 0) > window.innerHeight * 0.5;
     const mirar = () => {
       if (!automatico.current || passo >= ROTEIRO.length) return;
       if (!livre()) { t = window.setTimeout(mirar, 1500); return; }

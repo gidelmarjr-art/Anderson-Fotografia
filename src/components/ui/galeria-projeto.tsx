@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { MotionConfig, motion } from "motion/react";
 import type { FotoDoProjeto } from "@/lib/projetos";
 
 /**
  * Divide as fotos em fileiras da mesma altura, sem cortar nenhuma, e devolve a largura de cada uma.
- * `alvo` é a soma das proporções (largura / altura) que uma fileira deve ter.
+ * `alvo` é a soma das proporções (largura / altura) que uma fileira deve ter; abaixo de `minimo`, a
+ * fileira fica mais estreita que a tela, para não ficar alta demais.
  */
-function fileiras(proporcoes: number[], alvo: number) {
+function fileiras(proporcoes: number[], alvo: number, minimo: number) {
   const linhas: number[][] = [];
   let linha: number[] = [], soma = 0;
   for (const r of proporcoes) {
@@ -25,7 +26,7 @@ function fileiras(proporcoes: number[], alvo: number) {
   if (linhas.length && soma < alvo * 0.55) linhas.at(-1)!.push(...linha);
   else linhas.push(linha);
   return linhas.flatMap((l) => {
-    const total = Math.max(l.reduce((a, b) => a + b, 0), alvo * 0.62);
+    const total = Math.max(l.reduce((a, b) => a + b, 0), minimo);
     return l.map((r) => `calc((100% - var(--vao) * ${l.length - 1}) * ${(r / total).toFixed(5)} - .1px)`);
   });
 }
@@ -43,8 +44,8 @@ export function GaleriaProjeto({ titulo, fotos, foco, children }: Props) {
   const [aberta, setAberta] = useState<number | null>(null);
   const [capa, ...resto] = fotos;
   const proporcoes = resto.map((f) => f.largura / f.altura);
-  const largas = fileiras(proporcoes, 2.9);
-  const estreitas = fileiras(proporcoes, 1.4);
+  const largas = fileiras(proporcoes, 2.9, 1.8);
+  const estreitas = fileiras(proporcoes, 1.4, 0.66);
   const alt = (i: number) => `${titulo}, foto ${i + 1} de ${fotos.length}`;
 
   return (
@@ -87,7 +88,8 @@ function Visor({ fotos, titulo, alt, inicio, fechar }: { fotos: FotoDoProjeto[];
   const andar = (d: number) => setVez((v) => (v + d + n) % n);
   const f = fotos[vez];
 
-  useEffect(() => {
+  // "Layout" para fechar antes de o diálogo sair da página: é isso que devolve o foco à foto.
+  useLayoutEffect(() => {
     const d = caixa.current!;
     d.showModal();
     const antes = document.documentElement.style.overflow;

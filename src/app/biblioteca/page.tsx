@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cabecalho } from "@/components/layout/cabecalho";
 import { Rodape } from "@/components/layout/rodape";
 import { MuralProjetos } from "@/components/ui/mural-projetos";
-import { projetos, tipos } from "@/lib/projetos";
+import { ancora, projetos, tipos } from "@/lib/projetos";
 
 export const metadata: Metadata = {
   title: "Biblioteca de projetos - Anderson Luciano, Fotógrafo",
@@ -14,6 +14,8 @@ export default function Biblioteca() {
     <>
       <Cabecalho pagina="biblioteca" />
       <main className="bb">
+        {/* Alvo de links como /biblioteca#casamentos: sem ele, a página abriria já rolada. */}
+        {tipos.map((t) => <span key={t} id={ancora(t)} aria-hidden className="absolute top-0" />)}
         <div className="bb-topo">
           <h1 className="titulo">Biblioteca <em>de projetos.</em></h1>
           <p>Cada trabalho com a sua história e as suas fotos. Escolha um tipo ou entre em um projeto.</p>

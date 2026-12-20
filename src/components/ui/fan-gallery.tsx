@@ -60,6 +60,7 @@ export function FanGallery({ id, titulo, fotos }: FanGalleryProps) {
     let trocas = 0;
 
     const quadro = (agora: number) => {
+      if (!trilho.current) return; // a página está sendo trocada
       const dt = Math.min(agora - antes, 64);
       antes = agora;
       const e = m.current;

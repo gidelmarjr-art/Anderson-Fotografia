@@ -57,6 +57,7 @@ export function WorkWall({ fotos, velocidade = 2.4 }: WorkWallProps) {
       el.style.setProperty("--r", `${raio}px`);
     };
     const desenhar = () => {
+      if (!raiz.current) return; // a página está sendo trocada
       const p = raio / 1.6;
       const e = 1 - (1 - abre) ** 4;
       lugar.forEach((c, i) => {
