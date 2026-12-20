@@ -69,7 +69,7 @@ export function GaleriaProjeto({ titulo, fotos, foco, children }: Props) {
           >
             <button type="button" onClick={() => setAberta(i + 1)} aria-label={`Ampliar: ${alt(i + 1)}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.pequena} srcSet={`${f.pequena} 900w, ${f.grande} 2000w`} sizes="(max-width:700px) 100vw, 50vw" alt="" width={f.largura} height={f.altura} loading="lazy" />
+              <img src={f.pequena} srcSet={`${f.pequena} ${Math.round(f.largura * Math.min(1, 900 / Math.max(f.largura, f.altura)))}w, ${f.grande} ${f.largura}w`} sizes="(max-width:700px) 100vw, 50vw" alt="" width={f.largura} height={f.altura} loading="lazy" />
             </button>
           </motion.li>
         ))}
