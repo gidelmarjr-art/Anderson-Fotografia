@@ -1,16 +1,17 @@
+import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Simbolo } from "@/components/ui/logo";
-import { linkOrcamento, menu, servicos, site } from "@/lib/site";
+import { enderecoDoMenu, linkOrcamento, menu, servicos, site, type Pagina } from "@/lib/site";
 
 const externo = { target: "_blank", rel: "noopener noreferrer" };
 
-export function Rodape() {
+export function Rodape({ pagina = "inicio" }: { pagina?: Pagina }) {
   return (
     <footer className="rp">
       <div className="rp-topo">
         <nav aria-label="Rodapé" className="rp-site">
           <h2>O site</h2>
-          {menu.map((m) => <a key={m.href} href={m.href}>{m.texto}</a>)}
+          {menu.map((m) => <Link key={m.href} href={enderecoDoMenu(m.href, pagina)}>{m.texto}</Link>)}
         </nav>
         <div className="rp-faz">
           <h2>O que eu fotografo</h2>

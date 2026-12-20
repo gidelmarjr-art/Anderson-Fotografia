@@ -1,0 +1,252 @@
+{
+ "casamento-ao-ar-livre": [
+  {
+   "nome": "01",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(94 91 87)"
+  },
+  {
+   "nome": "02",
+   "largura": 900,
+   "altura": 601,
+   "cor": "rgb(190 177 177)"
+  },
+  {
+   "nome": "03",
+   "largura": 900,
+   "altura": 600,
+   "cor": "rgb(176 160 153)"
+  },
+  {
+   "nome": "04",
+   "largura": 900,
+   "altura": 601,
+   "cor": "rgb(152 145 115)"
+  },
+  {
+   "nome": "05",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(153 158 158)"
+  },
+  {
+   "nome": "06",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(169 161 148)"
+  },
+  {
+   "nome": "07",
+   "largura": 900,
+   "altura": 600,
+   "cor": "rgb(80 70 62)"
+  },
+  {
+   "nome": "08",
+   "largura": 900,
+   "altura": 1350,
+   "cor": "rgb(58 59 54)"
+  }
+ ],
+ "dia-de-prova": [
+  {
+   "nome": "01",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(115 121 116)"
+  },
+  {
+   "nome": "02",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(115 62 63)"
+  },
+  {
+   "nome": "03",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(23 47 52)"
+  },
+  {
+   "nome": "04",
+   "largura": 1000,
+   "altura": 584,
+   "cor": "rgb(145 187 32)"
+  }
+ ],
+ "ensaio-na-rua": [
+  {
+   "nome": "01",
+   "largura": 900,
+   "altura": 1350,
+   "cor": "rgb(32 109 142)"
+  },
+  {
+   "nome": "02",
+   "largura": 900,
+   "altura": 1350,
+   "cor": "rgb(132 152 161)"
+  },
+  {
+   "nome": "03",
+   "largura": 640,
+   "altura": 800,
+   "cor": "rgb(121 77 83)"
+  }
+ ],
+ "festa-de-15-anos": [
+  {
+   "nome": "01",
+   "largura": 1000,
+   "altura": 1294,
+   "cor": "rgb(165 170 176)"
+  },
+  {
+   "nome": "02",
+   "largura": 900,
+   "altura": 600,
+   "cor": "rgb(122 114 102)"
+  },
+  {
+   "nome": "03",
+   "largura": 1000,
+   "altura": 668,
+   "cor": "rgb(169 168 167)"
+  },
+  {
+   "nome": "04",
+   "largura": 2000,
+   "altura": 1335,
+   "cor": "rgb(171 158 134)"
+  },
+  {
+   "nome": "05",
+   "largura": 900,
+   "altura": 601,
+   "cor": "rgb(160 156 126)"
+  }
+ ],
+ "infancia": [
+  {
+   "nome": "01",
+   "largura": 1000,
+   "altura": 1506,
+   "cor": "rgb(100 98 74)"
+  },
+  {
+   "nome": "02",
+   "largura": 1000,
+   "altura": 692,
+   "cor": "rgb(112 132 93)"
+  },
+  {
+   "nome": "03",
+   "largura": 1000,
+   "altura": 668,
+   "cor": "rgb(194 183 199)"
+  },
+  {
+   "nome": "04",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(135 126 114)"
+  },
+  {
+   "nome": "05",
+   "largura": 1000,
+   "altura": 691,
+   "cor": "rgb(202 177 173)"
+  },
+  {
+   "nome": "06",
+   "largura": 1000,
+   "altura": 668,
+   "cor": "rgb(54 56 57)"
+  }
+ ],
+ "noite-de-show": [
+  {
+   "nome": "01",
+   "largura": 2000,
+   "altura": 1335,
+   "cor": "rgb(37 50 76)"
+  },
+  {
+   "nome": "02",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(39 20 40)"
+  },
+  {
+   "nome": "03",
+   "largura": 640,
+   "altura": 800,
+   "cor": "rgb(136 91 72)"
+  },
+  {
+   "nome": "04",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(25 25 34)"
+  },
+  {
+   "nome": "05",
+   "largura": 640,
+   "altura": 800,
+   "cor": "rgb(132 72 58)"
+  }
+ ],
+ "palestra-e-equipe": [
+  {
+   "nome": "01",
+   "largura": 1000,
+   "altura": 562,
+   "cor": "rgb(157 142 129)"
+  },
+  {
+   "nome": "02",
+   "largura": 1000,
+   "altura": 714,
+   "cor": "rgb(39 45 46)"
+  },
+  {
+   "nome": "03",
+   "largura": 1000,
+   "altura": 667,
+   "cor": "rgb(85 67 60)"
+  }
+ ],
+ "retratos-em-estudio": [
+  {
+   "nome": "01",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(54 48 48)"
+  },
+  {
+   "nome": "02",
+   "largura": 900,
+   "altura": 1125,
+   "cor": "rgb(107 110 160)"
+  },
+  {
+   "nome": "03",
+   "largura": 1333,
+   "altura": 2000,
+   "cor": "rgb(41 34 29)"
+  },
+  {
+   "nome": "04",
+   "largura": 640,
+   "altura": 800,
+   "cor": "rgb(158 121 106)"
+  },
+  {
+   "nome": "05",
+   "largura": 640,
+   "altura": 800,
+   "cor": "rgb(134 128 123)"
+  }
+ ]
+}

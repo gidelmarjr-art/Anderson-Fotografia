@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#fbfaf7" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${newsreader.variable} antialiased`}>
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={`${inter.variable} ${newsreader.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

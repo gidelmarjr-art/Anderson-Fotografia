@@ -2,8 +2,8 @@ import { AcesseSuaFoto } from "@/components/secoes/acesse-sua-foto";
 import { Avaliacoes } from "@/components/secoes/avaliacoes";
 import { BannerFinal } from "@/components/secoes/banner-final";
 import { Cabecalho } from "@/components/layout/cabecalho";
+import { ChamadaBiblioteca } from "@/components/secoes/chamada-biblioteca";
 import { ComoChega } from "@/components/secoes/como-chega";
-import { Contato } from "@/components/secoes/contato";
 import { Hero } from "@/components/secoes/hero";
 import { Perguntas } from "@/components/secoes/perguntas";
 import { QuemSouEu } from "@/components/secoes/quem-sou-eu";
@@ -17,7 +17,7 @@ export default function Home() {
       <main>
         <Hero />
         <QuemSouEu />
-        <Contato />
+        <ChamadaBiblioteca />
         <AcesseSuaFoto />
         <Trabalhos />
         <ComoChega />

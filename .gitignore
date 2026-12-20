@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 .claude
+
+# originais da biblioteca: pesados demais para o repositório (npm run fotos gera as versões do site)
+/materiais/projetos/
