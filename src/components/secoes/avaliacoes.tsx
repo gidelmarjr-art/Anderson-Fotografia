@@ -16,16 +16,16 @@ const reais: Avaliacao[] = [
 /* ESPAÇOS RESERVADOS: trocar nome e texto por depoimentos de clientes de verdade antes de publicar. */
 const espaco = (trabalho: string, foto: string, texto: string): Avaliacao => ({ nome: "Nome do cliente", trabalho, foto: `/imagens/trabalhos/${foto}.webp`, texto });
 const reservados: Avaliacao[] = [
-  espaco("Casamento", "casamento", "Aqui entra a palavra de um casal: como foi o dia e o que sentiram ao ver as fotos pela primeira vez."),
-  espaco("Ensaio", "ensaio", "Aqui entra quem tinha vergonha da câmera e conta como foi se soltar durante o ensaio."),
-  espaco("Esportes", "esportes", "Aqui entra um atleta, ou a família dele, falando do lance que ficou guardado na foto."),
-  espaco("Infantil", "infantil", "Aqui entra uma mãe ou um pai contando como o Anderson lidou com a energia das crianças."),
-  espaco("15 anos", "quinze-anos", "Aqui entra a debutante, ou a família, lembrando a festa e as fotos que mais marcaram."),
-  espaco("Corporativo", "corporativo", "Aqui entra uma empresa falando de pontualidade, entrega e do resultado das fotos."),
-  espaco("Evento", "evento", "Aqui entra quem organizou a festa e recebeu as fotos de cada detalhe dela."),
-  espaco("Cerimônia", "cerimonia", "Aqui entra um momento da cerimônia que o casal só descobriu quando viu as fotos."),
-  espaco("Ensaio externo", "ensaio-rua", "Aqui entra a experiência de fotografar ao ar livre: o lugar, a luz e a direção."),
-  espaco("Campeonato", "esportes", "Aqui entra o organizador de um campeonato contando como foi a cobertura dos jogos."),
+  espaco("Casamento", "02", "Aqui entra a palavra de um casal: como foi o dia e o que sentiram ao ver as fotos pela primeira vez."),
+  espaco("Ensaio", "32", "Aqui entra quem tinha vergonha da câmera e conta como foi se soltar durante o ensaio."),
+  espaco("Esportes", "04", "Aqui entra um atleta, ou a família dele, falando do lance que ficou guardado na foto."),
+  espaco("Infantil", "20", "Aqui entra uma mãe ou um pai contando como o Anderson lidou com a energia das crianças."),
+  espaco("15 anos", "17", "Aqui entra a debutante, ou a família, lembrando a festa e as fotos que mais marcaram."),
+  espaco("Corporativo", "26", "Aqui entra uma empresa falando de pontualidade, entrega e do resultado das fotos."),
+  espaco("Evento", "06", "Aqui entra quem organizou a festa e recebeu as fotos de cada detalhe dela."),
+  espaco("Cerimônia", "25", "Aqui entra um momento da cerimônia que o casal só descobriu quando viu as fotos."),
+  espaco("Ensaio externo", "28", "Aqui entra a experiência de fotografar ao ar livre: o lugar, a luz e a direção."),
+  espaco("Campeonato", "05", "Aqui entra o organizador de um campeonato contando como foi a cobertura dos jogos."),
 ];
 
 const fileiras = [

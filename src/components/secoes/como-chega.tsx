@@ -13,7 +13,7 @@ const etapas = [
   { titulo: "A entrega", texto: "Suas fotos ficam na minha galeria online. Procure pelo álbum ou tire uma selfie para se encontrar.", link: { texto: "Acesse sua foto", href: site.galeria } },
 ];
 
-const FOTO = "/imagens/hero/casamento-p.webp";
+const FOTO = "/imagens/como-chega/foto.webp";
 
 /**
  * A tela fica parada e a rolagem só troca a etapa: a mesma foto vira ideia, enquadramento,
